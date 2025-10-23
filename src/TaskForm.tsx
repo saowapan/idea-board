@@ -1,10 +1,14 @@
 import { useState } from 'react';
 
-const TaskForm = ({ onAddTask }) => {
+interface TaskFromProps {
+  onAddTask: (text: string) => void;
+}
+
+const TaskForm = ({ onAddTask }: TaskFromProps) => {
   const [inputText, setInputText] = useState('');
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
     if (inputText.trim()) {
       onAddTask(inputText);
       setInputText('');

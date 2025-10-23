@@ -1,6 +1,12 @@
 import TaskItem from './TaskItem';
+import { Task } from './types';
 
-const TaskList = ({ tasks, onDeleteTask }) => {
+interface TaskListProps {
+  tasks: Task[];
+  onDeleteTask: (id: number) => void;
+}
+
+const TaskList = ({ tasks, onDeleteTask }:TaskListProps) => {
   return (
     <ul className="space-y-3 mt-6">
       {tasks.map((task) => (

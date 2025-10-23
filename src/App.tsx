@@ -2,23 +2,24 @@ import { useState } from 'react'
 import './App.css'
 import TaskForm from './TaskForm'
 import TaskList from './TaskList'
+import { Task } from './types'
 
 function App() {
-  const [tasks, setTasks] = useState([
+  const [tasks, setTasks] = useState<Task[]>([
     { id: 1, text: 'Learn React' },
     { id: 2, text: 'Build a task app' },
     { id: 3, text: 'Master useState' }
   ]);
 
-  const addTask = (taskText) => {
-    const newTask = {
+  const addTask = (taskText: string) => {
+    const newTask:Task = {
       id: Date.now(),
       text: taskText
     };
     setTasks([...tasks, newTask]);
   };
 
-  const deleteTask = (idToDelete) => {
+  const deleteTask = (idToDelete:number) => {
     setTasks(tasks.filter(task => task.id !== idToDelete));
   }
 

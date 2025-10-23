@@ -1,4 +1,11 @@
-const TaskItem = ({ task, onDeleteTask }) => {
+import { Task } from "./types";
+
+interface TaskItemProps{
+  task: Task;
+  onDeleteTask: (id:number) => void;
+}
+
+const TaskItem = ({ task, onDeleteTask }:TaskItemProps) => {
   return (
     <li className="flex items-center justify-between bg-gray-50 hover:bg-gray-100 p-4 rounded-lg shadow-sm transition duration-200 border border-gray-200">
       <span className="text-gray-800 font-medium">{task.text}</span>
